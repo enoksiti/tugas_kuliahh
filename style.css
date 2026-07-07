@@ -1,0 +1,49 @@
+body {
+  font-family: Arial;
+}
+
+.app-wrapper {
+  display: flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 220px;
+  min-height: 100vh;
+  position: fixed;
+}
+
+.menu {
+  display: block;
+  color: white;
+  padding: 10px 15px;
+  text-decoration: none;
+}
+
+.menu:hover {
+  background: #343a40;
+}
+
+.menu.active {
+  background: #0d6efd;
+}
+
+/* MAIN */
+.main {
+  margin-left: 220px;
+  width: 100%;
+}
+
+/* TOPBAR */
+.topbar {
+  padding: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* STAT CARD */
+.stat-card {
+  padding: 15px;
+  border-radius: 10px;
+}

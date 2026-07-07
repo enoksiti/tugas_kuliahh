@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title>Tugas Kuliah TI</title>
+
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+
+    <meta name="theme-color" content="#212529">
+
+
+
+    <!-- Bootstrap -->
+
+    <link 
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet">
+
+
+
+    <!-- Bootstrap Icon -->
+
+    <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet">
+
+
+
+    <!-- Chart JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+
+
+    <!-- Full Calendar -->
+
+    <link 
+    href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css"
+    rel="stylesheet">
+
+
+    <script 
+    src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js">
+    </script>
+
+
+
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="style.css">
+
+
+</head>
+
+
+
+<body class="bg-light">
+
+
+<div class="app-wrapper">
+
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar bg-dark text-white">
+
+
+<h4 class="p-3">
+
+📌 TUGAS TI
+
+</h4>
+
+
+</aside>
+
+
+
+
+
+<!-- MAIN -->
+
+<div class="main">
+
+
+<div class="topbar bg-white shadow-sm p-3">
+
+<h5>
+
+Buat Tugas Kuliahmu
+
+</h5>
+
+</div>
+
+
+
+
+
+
+<div class="container-fluid mt-3">
+
+
+
+
+
+<!-- FORM TAMBAH TUGAS -->
+
+<div class="card p-3 mb-3 shadow-sm">
+
+
+<div class="row g-2">
+
+
+
+<div class="col-md-4">
+
+
+<input
+
+type="text"
+
+id="judul"
+
+class="form-control"
+
+placeholder="Judul tugas">
+
+
+</div>
+
+
+
+
+
+<div class="col-md-3">
+
+
+<select 
+
+id="matkul"
+
+class="form-control">
+
+
+<option value="">
+
+-- Pilih Mata Kuliah TI --
+
+</option>
+
+
+<option>
+Algoritma dan Pemrograman
+</option>
+
+
+<option>
+Struktur Data
+</option>
+
+
+<option>
+Basis Data
+</option>
+
+
+<option>
+Pemrograman Web
+</option>
+
+
+<option>
+Pemrograman Mobile
+</option>
+
+
+<option>
+Jaringan Komputer
+</option>
+
+
+<option>
+Sistem Operasi
+</option>
+
+
+<option>
+RPL
+</option>
+
+
+<option>
+AI
+</option>
+
+
+<option>
+Keamanan Siber
+</option>
+
+
+<option>
+Data Mining
+</option>
+
+
+<option>
+Cloud Computing
+</option>
+
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+
+<div class="col-md-3">
+
+
+<input
+
+type="date"
+
+id="deadline"
+
+class="form-control">
+
+
+</div>
+
+
+
+
+
+
+<div class="col-md-2">
+
+
+<button
+
+class="btn btn-primary w-100"
+
+onclick="tambahTugas()">
+
+
+<i class="bi bi-plus-circle"></i>
+
+Tambah
+
+
+</button>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- STATISTIK -->
+
+<div class="row g-3 mb-3">
+
+
+
+<div class="col-md-3">
+
+
+<div class="card p-3 bg-primary text-white shadow-sm">
+
+
+Total:
+
+<span id="totalTask">
+
+0
+
+</span>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="col-md-3">
+
+
+<div class="card p-3 bg-success text-white shadow-sm">
+
+
+Selesai:
+
+<span id="doneTask">
+
+0
+
+</span>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="col-md-3">
+
+
+<div class="card p-3 bg-warning shadow-sm">
+
+
+Belum:
+
+<span id="pendingTask">
+
+0
+
+</span>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="col-md-3">
+
+
+<div class="card p-3 bg-danger text-white shadow-sm">
+
+
+Overdue:
+
+<span id="overdueTask">
+
+0
+
+</span>
+
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- TABLE TUGAS -->
+
+
+<div class="card p-3 mb-3 shadow-sm">
+
+
+<h5>
+
+📋 Daftar Tugas
+
+</h5>
+
+
+
+<div class="table-responsive">
+
+
+<table class="table table-bordered">
+
+
+<thead class="table-dark">
+
+
+<tr>
+
+<th>No</th>
+
+<th>Tugas</th>
+
+<th>Mata Kuliah</th>
+
+<th>Deadline</th>
+
+<th>Status</th>
+
+<th>Aksi</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+
+<tbody id="list">
+
+
+</tbody>
+
+
+
+
+</table>
+
+
+</div>
+
+
+</div>
+<!-- GRAFIK -->
+
+
+<div class="card p-3 mb-3 shadow-sm">
+
+
+<h5>
+
+📊 Grafik Tugas Mingguan
+
+</h5>
+
+
+
+<div style="height:350px">
+
+
+<canvas id="chart"></canvas>
+
+
+</div>
+
+</div>
+
+<!-- KALENDER -->
+
+
+<div class="card p-3 shadow-sm">
+
+
+<h5>
+
+📅 Kalender Tugas
+
+</h5>
+
+
+
+<div id="calendar">
+</div>
+</div>
+</div>
+
+
+</div>
+
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+
+<script src="app.js"></script>
+
+<!-- SERVICE WORKER -->
+
+<script>
+
+
+if ("serviceWorker" in navigator){
+
+
+window.addEventListener("load",()=>{
+
+
+navigator.serviceWorker.register(
+"service-worker.js"
+)
+
+
+.then(()=>{
+
+console.log(
+"Service Worker aktif"
+);
+
+
+})
+
+
+.catch(err=>{
+
+
+console.log(
+"Service Worker gagal",
+err
+);
+
+
+});
+
+
+});
+
+
+}
+
+
+
+</script>
+
+</body>
+</html>
